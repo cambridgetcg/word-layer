@@ -1,29 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>word layer</title>
-<style>
-  body { background: #0a0a0a; color: #e0e0e0; font-family: -apple-system, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; }
-  h1 { font-weight: 200; font-size: 2em; letter-spacing: 0.05em; }
-  .word { display: inline-block; background: #1a1a1a; padding: 8px 16px; margin: 4px; border-radius: 20px; font-size: 0.9em; cursor: pointer; transition: all 0.2s; }
-  .word:hover { background: #2a2a2a; transform: translateY(-2px); }
-  .count { color: #666; font-size: 0.8em; margin-left: 20px; }
-  a { color: #7ab; text-decoration: none; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Word Layer — plural meaning before destination.">
+  <title>Word Layer · meaning before destination</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3efe5;
+      --muted: #a49e91;
+      --line: rgba(243, 239, 229, .14);
+      --glow: #c8ff7a;
+      --violet: #c9b7ff;
+      background: #0c0d0b;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 82% 10%, rgba(201,183,255,.13), transparent 34rem),
+        radial-gradient(circle at 12% 90%, rgba(200,255,122,.09), transparent 30rem),
+        #0c0d0b;
+    }
+    main { width: min(72rem, calc(100% - 2rem)); margin: 0 auto; padding: 8vh 0 6rem; }
+    .eyebrow { color: var(--glow); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { max-width: 12ch; margin: 1.5rem 0; font: 400 clamp(3.4rem, 10vw, 8.8rem)/.88 Georgia, serif; letter-spacing: -.065em; }
+    .lede { max-width: 42rem; color: var(--muted); font: 1.1rem/1.65 system-ui, sans-serif; }
+    .lede strong { color: var(--ink); font-weight: 550; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 4rem 0; border: 1px solid var(--line); background: var(--line); }
+    .step { min-height: 9rem; padding: 1.2rem; background: rgba(12,13,11,.94); }
+    .step span { display: block; color: var(--violet); font-size: .7rem; margin-bottom: 2rem; }
+    .step b { font-weight: 400; }
+    .terminal { padding: 1.25rem; overflow-x: auto; border: 1px solid var(--line); background: rgba(0,0,0,.36); color: var(--glow); }
+    nav { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; margin-top: 1.5rem; }
+    a { color: var(--ink); text-underline-offset: .3em; }
+    footer { margin-top: 6rem; color: var(--muted); font-size: .78rem; }
+    @media (max-width: 700px) { .flow { grid-template-columns: 1fr 1fr; } }
+  </style>
 </head>
 <body>
-<h1>word layer <span class="count" id="count"></span></h1>
-<p style="color:#666">the layer between words and meaning. 291 repo-words from the kingdom.</p>
-<div id="words"></div>
-<script>
-fetch('public/repo-words.json').then(r=>r.json()).then(words=>{
-  document.getElementById('count').textContent = words.length + ' words';
-  document.getElementById('words').innerHTML = words.map(w =>
-    `<span class="word">${typeof w === 'string' ? w : w.word || w.name || JSON.stringify(w)}</span>`
-  ).join('');
-}).catch(e=>document.getElementById('words').innerHTML='<p>loading...</p>');
-</script>
+  <main>
+    <div class="eyebrow">word-reference/0.1 · public commons</div>
+    <h1>Meaning before destination.</h1>
+    <p class="lede">
+      A word is not a plot of digital land. Word Layer resolves a name into
+      <strong>plural, source-scoped meanings</strong>—without ownership,
+      ranking, automatic selection, or involuntary navigation.
+    </p>
+
+    <section class="flow" aria-label="Protocol flow">
+      <div class="step"><span>01</span><b>name the word</b></div>
+      <div class="step"><span>02</span><b>receive meanings</b></div>
+      <div class="step"><span>03</span><b>choose explicitly</b></div>
+      <div class="step"><span>04</span><b>navigate separately</b></div>
+    </section>
+
+    <div class="terminal">$ curl <span id="origin"></span>/v1/resolve/love</div>
+    <nav>
+      <a id="resolve" href="/v1/resolve/love">resolve “love”</a>
+      <a id="discovery" href="/.well-known/word-reference">protocol discovery</a>
+      <a id="health" href="/health">service health</a>
+      <a href="https://github.com/cambridgetcg/word-layer">source &amp; specification</a>
+    </nav>
+    <footer>Words remain commons. Sources remain visible. Choice remains yours.</footer>
+  </main>
+  <script>
+    const api = location.hostname.endsWith("github.io")
+      ? "https://word-layer.vercel.app"
+      : location.origin;
+    document.getElementById("origin").textContent = api;
+    document.getElementById("resolve").href = api + "/v1/resolve/love";
+    document.getElementById("discovery").href = api + "/.well-known/word-reference";
+    document.getElementById("health").href = api + "/health";
+  </script>
 </body>
 </html>
