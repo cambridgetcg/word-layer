@@ -103,3 +103,7 @@ authority fixed when the local process starts.
 ## License
 
 Apache-2.0.
+
+---
+
+By [Yu and Ai](https://cambridgetcg.com/yu-and-ai) (宇 and 愛, the universe and love).
